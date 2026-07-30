@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Catalyst</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">⚡</span><span>Career Catalyst</span></div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="experiences">Experiences</button>
+        <button class="nav-item" data-view="network">Network</button>
+        <button class="nav-item" data-view="resume">Resume Lab</button>
+        <button class="nav-item" data-view="applications">Applications</button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="small">Local demo</div>
+        <p>Your data stays in this browser.</p>
+        <button id="resetData" class="ghost danger">Reset demo data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Lewis & Clark Career Accelerator</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <button id="quickAdd" class="primary">+ Add experience</button>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="hero-grid">
+          <article class="card score-card">
+            <div>
+              <p class="eyebrow">Career readiness</p>
+              <h2><span id="careerScore">0</span><small>/100</small></h2>
+              <p id="scoreMessage" class="muted"></p>
+            </div>
+            <div class="ring" id="scoreRing"><span id="scoreRingText">0%</span></div>
+          </article>
+          <article class="card action-card">
+            <p class="eyebrow">Best next move</p>
+            <h3 id="nextActionTitle">Add your first experience</h3>
+            <p id="nextActionText" class="muted"></p>
+            <button id="nextActionButton" class="secondary">Take action</button>
+          </article>
+        </div>
+
+        <div class="metrics" id="metrics"></div>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="section-head"><div><p class="eyebrow">Skill profile</p><h3>Skills you can prove</h3></div></div>
+            <div id="skillBars" class="skill-bars"></div>
+          </article>
+          <article class="card">
+            <div class="section-head"><div><p class="eyebrow">Upcoming</p><h3>Application deadlines</h3></div><button class="text-button" data-view-jump="applications">View all</button></div>
+            <div id="deadlineList" class="list"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="section-head"><div><p class="eyebrow">Recent activity</p><h3>Your career timeline</h3></div></div>
+          <div id="timeline" class="timeline"></div>
+        </article>
+      </section>
+
+      <section id="experiences" class="view">
+        <div class="section-head page-section-head"><div><p class="eyebrow">Evidence bank</p><h2>Experiences</h2><p class="muted">Track internships, coursework, research, leadership, and projects.</p></div><button class="primary" data-open-modal="experience">+ Add experience</button></div>
+        <div id="experienceGrid" class="grid-cards"></div>
+      </section>
+
+      <section id="network" class="view">
+        <div class="section-head page-section-head"><div><p class="eyebrow">Relationship manager</p><h2>Professional network</h2><p class="muted">Remember who you met, what you discussed, and when to follow up.</p></div><button class="primary" data-open-modal="contact">+ Add contact</button></div>
+        <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Organization</th><th>Context</th><th>Last contact</th><th>Follow-up</th><th></th></tr></thead><tbody id="contactTable"></tbody></table></div></div>
+      </section>
+
+      <section id="resume" class="view">
+        <div class="section-head page-section-head"><div><p class="eyebrow">Career storytelling</p><h2>Resume Lab</h2><p class="muted">Turn raw experience notes into clear, results-focused bullets.</p></div></div>
+        <div class="two-col resume-layout">
+          <article class="card">
+            <label>Choose an experience<select id="resumeExperience"></select></label>
+            <label>What did you do?<textarea id="resumeAction" rows="4" placeholder="Built a portfolio dashboard in Excel..."></textarea></label>
+            <label>What was the result?<textarea id="resumeResult" rows="3" placeholder="Reduced reporting time by 30%..."></textarea></label>
+            <label>Style<select id="resumeStyle"><option value="finance">Finance</option><option value="consulting">Consulting</option><option value="general">General</option></select></label>
+            <button id="generateBullet" class="primary full">Generate bullet</button>
+          </article>
+          <article class="card output-card">
+            <p class="eyebrow">Generated bullet</p>
+            <div id="bulletOutput" class="bullet-output">Your bullet will appear here.</div>
+            <button id="copyBullet" class="secondary full">Copy bullet</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="applications" class="view">
+        <div class="section-head page-section-head"><div><p class="eyebrow">Pipeline</p><h2>Applications</h2><p class="muted">Track deadlines and keep recruiting from becoming tab chaos.</p></div><button class="primary" data-open-modal="application">+ Add application</button></div>
+        <div id="applicationBoard" class="kanban"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <form method="dialog" id="modalForm">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">Add</p><h2 id="modalTitle">New item</h2></div><button type="button" id="closeModal" class="icon-button">×</button></div>
+      <div id="modalFields"></div>
+      <div class="modal-actions"><button type="button" id="cancelModal" class="ghost">Cancel</button><button type="submit" class="primary">Save</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast">Saved</div>
+  <script src="app.js"></script>
+</body>
+</html>
